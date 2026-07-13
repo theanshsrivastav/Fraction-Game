@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fraction Kitchen — Learn Fractions by Baking Pies</title>
+
+<!-- Google Fonts: Baloo 2 (playful display) + Nunito (friendly body/data) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="stage">
+
+    <div class="topbar">
+        <div class="badge">🥧 Level <span class="num" id="levelNum">1</span></div>
+        <div class="badge">⭐ Score <span class="num" id="scoreNum">0</span></div>
+    </div>
+
+    <main class="card">
+        <button class="sound-toggle" id="soundToggle" aria-pressed="true" title="Toggle sound">🔊</button>
+
+        <p class="eyebrow">Bake this fraction</p>
+        <h1>Match the target below</h1>
+
+        <div class="target-fraction" id="targetFraction" aria-hidden="true">
+        <span class="num">1</span>
+        <span class="bar"></span>
+        <span class="den">2</span>
+        </div>
+
+        <div class="pie-wrap">
+        <svg class="pie" viewBox="0 0 200 200" id="pieSvg" role="img"
+            aria-label="Circular fraction pie. Use the Add and Remove buttons to fill it in."></svg>
+        <div class="pie-center-label" id="pieLabel">0/2</div>
+        </div>
+
+        <p class="feedback" id="feedback" role="status" aria-live="polite">Fill the pie to match the target above.</p>
+
+        <div class="controls">
+        <button class="piece-btn add" id="addBtn">
+            <span class="icon" aria-hidden="true">➕</span>Add Piece
+        </button>
+        <button class="piece-btn remove" id="removeBtn">
+            <span class="icon" aria-hidden="true">➖</span>Remove Piece
+        </button>
+        </div>
+
+        <p class="hint" id="hintText">Tip: you can also tap a slice directly.</p>
+    </main>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+/* ============================================================
+    DESIGN TOKENS
+    Theme: "Fraction Kitchen" — a warm bakery/pizzeria world where
+    the circular fraction model reads naturally as a pie or pizza
+    being sliced. Palette pulls from crust, filling, and fruit
+    tones rather than generic ed-tech blue/purple.
+============================================================ */
+:root{
+    --crust-cream:   #FFF6E9;   /* page background          */
+    --crust-card:    #FFFFFF;   /* card surface             */
+    --plum:          #3E2233;   /* headline / high-contrast text */
+    --plum-soft:     #6E5164;   /* secondary text           */
+    --toast-orange:  #FF8C42;   /* primary accent / filled slice */
+    --toast-orange-dark:#E06B1F;
+    --berry:         #E63946;   /* incorrect / warning      */
+    --sage:          #2EC4B6;   /* correct / success        */
+    --sage-dark:     #1F9C90;
+    --crumb:         #F1E3CE;   /* unfilled slice / borders */
+    --crumb-line:    #E4D0AC;
+
+    --font-display: 'Baloo 2', system-ui, sans-serif;
+    --font-body:    'Nunito', system-ui, sans-serif;
+
+    --radius-lg: 28px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+
+    --shadow-card: 0 20px 45px -20px rgba(62,34,51,0.35);
+    --shadow-btn:  0 6px 0 0 var(--toast-orange-dark);
+    --shadow-btn-remove: 0 6px 0 0 #A83C3C;
+}
+
+  *{ box-sizing: border-box; }
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:
+    radial-gradient(circle at 12% 8%, rgba(255,140,66,0.14), transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(46,196,182,0.14), transparent 45%),
+    var(--crust-cream);
+    font-family: var(--font-body);
+    color: var(--plum);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px;
+}
+
+  /* Respect reduced-motion preferences everywhere */
+@media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+.stage{
+    width: 100%;
+    max-width: 480px;
+}
+
+/* ---------- Top bar: level / score (numbering IS meaningful here —
+     it's the actual level progression the player is on) ---------- */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    color: var(--plum);
+}
+.topbar .badge{
+    background: var(--crust-card);
+    border: 2px solid var(--crumb-line);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-weight:700;
+    font-size: 14px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+.topbar .badge .num{ color: var(--toast-orange-dark); font-weight:800; }
+
+  /* ---------- Main card ---------- */
+.card{
+    background: var(--crust-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 28px 24px 24px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.eyebrow{
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    color: var(--plum-soft);
+    margin: 0 0 4px;
+}
+
+h1{
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 2px;
+    color: var(--plum);
+}
+
+.target-fraction{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 40px;
+    color: var(--toast-orange-dark);
+    line-height: 1;
+    margin: 6px 0 18px;
+}
+.target-fraction .bar{
+    display:block;
+    width: 46px;
+    height: 4px;
+    background: var(--toast-orange-dark);
+    margin: 4px auto;
+    border-radius: 2px;
+}
+.target-fraction .num, .target-fraction .den{ display:block; }
+
+  /* ---------- The pie itself: the signature element ---------- */
+.pie-wrap{
+    position: relative;
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 18px;
+}
+svg.pie{
+    width:100%;
+    height:100%;
+    filter: drop-shadow(0 10px 18px rgba(62,34,51,0.18));
+}
+.slice{
+    fill: var(--crumb);
+    stroke: var(--crust-card);
+    stroke-width: 3;
+    transition: fill 0.25s ease, transform 0.2s ease;
+    transform-origin: 100px 100px;
+    cursor: pointer;
+}
+.slice.filled{
+    fill: var(--toast-orange);
+}
+.slice.pop{
+    animation: sliceEase 0.28s ease;
+}
+@keyframes sliceEase{
+    0%{ transform: scale(0.85); }
+    60%{ transform: scale(1.06); }
+    100%{ transform: scale(1); }
+}
+
+.pie-center-label{
+    position:absolute;
+    top:50%; left:50%;
+    transform: translate(-50%,-50%);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--plum);
+    background: var(--crust-card);
+    border-radius: 999px;
+    width: 68px; height:68px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 4px 10px rgba(62,34,51,0.12);
+    pointer-events:none;
+}
+
+  /* ---------- Feedback strip ---------- */
+.feedback{
+    min-height: 30px;
+    font-weight: 800;
+    font-family: var(--font-display);
+    font-size: 15px;
+    margin-bottom: 14px;
+    transition: color 0.2s ease;
+    color: var(--plum-soft);
+}
+.feedback.correct{ color: var(--sage-dark); }
+.feedback.wrong{ color: var(--berry); }
+
+  /* ---------- Buttons ---------- */
+.controls{
+    display:flex;
+    gap: 14px;
+    justify-content:center;
+    margin-bottom: 6px;
+}
+button.piece-btn{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    cursor: pointer;
+    flex: 1;
+    max-width: 170px;
+    background: var(--toast-orange);
+    box-shadow: var(--shadow-btn);
+    transform: translateY(0);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s ease;
+}
+button.piece-btn:active{
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 0 var(--toast-orange-dark);
+}
+button.piece-btn:focus-visible{
+    outline: 3px solid var(--sage);
+    outline-offset: 2px;
+}
+button.piece-btn.remove{
+    background: #C2536B;
+    box-shadow: var(--shadow-btn-remove);
+}
+button.piece-btn.remove:active{
+    box-shadow: 0 2px 0 0 #A83C3C;
+}
+button.piece-btn:disabled{
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform:none;
+}
+button.piece-btn .icon{ margin-right:6px; }
+
+.hint{
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--plum-soft);
+}
+
+.sound-toggle{
+    position:absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor:pointer;
+    opacity: 0.6;
+}
+.sound-toggle:hover{ opacity:1; }
+
+  /* Confetti burst for correct answers */
+.confetti-piece{
+    position:absolute;
+    width:8px; height:8px;
+    border-radius: 2px;
+    top: 50%; left:50%;
+    opacity: 0;
+    pointer-events:none;
+}
+
+@media (max-width: 380px){
+    .pie-wrap{ width: 200px; height:200px; }
+    .target-fraction{ font-size: 32px; }
+}
